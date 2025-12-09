@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  
+  <title>Formulario de Reserva</title>
+</head>
+<body>
+  <h2>Formulario de Reserva</h2>
+
+  <form id="formReserva" onsubmit="return darBono();">
+    <table  cellpadding="5">
+      <tr><td>Nombre Contacto:</td><td><input type="text" id="nombre"></td></tr>
+      <tr><td>Cédula:</td><td><input type="text" id="cedula"></td></tr>
+      <tr><td>Teléfono:</td><td><input type="text" id="telefono"></td></tr>
+      <tr><td>Cantidad de adultos:</td><td><input type="number" id="adultos" min="0"></td></tr>
+      <tr><td>Cantidad de niños:</td><td><input type="number" id="ninos" min="0"></td></tr>
+      <tr><td>Fecha de visita:</td><td><input type="date" id="fecha"></td></tr>
+      <tr><td>Hora aproximada de llegada:</td><td><input type="time" id="hora"></td></tr>
+    </table>
+
+    <br>
+    <button type="submit">Enviar reserva</button>
+  </form>
+
+  <script>
+    function darBono() {
+      const nombre   = document.getElementById("nombre").value.trim();
+      const cedula   = document.getElementById("cedula").value.trim();
+      const telefono = document.getElementById("telefono").value.trim();
+      const adultos  = document.getElementById("adultos").value.trim();
+      const ninos    = document.getElementById("ninos").value.trim();
+      const fecha    = document.getElementById("fecha").value;
+      const hora     = document.getElementById("hora").value;
+
+      // Validación
+      if (!nombre || !cedula || !telefono || adultos === "" || ninos === "" || !fecha || !hora) {
+          alert("Por favor llene todos los campos.");
+          return false;
+      }
+
+      const numAdultos = parseInt(adultos);
+      const numNinos   = parseInt(ninos);
+      const totalPersonas = numAdultos + numNinos;
+
+      const bono = totalPersonas < 5 ? 50000 : 80000;
+
+      // Redirigir a la página de confirmación enviando los datos en la URL
+      const url = `confirmacion.html?nombre=${encodeURIComponent(nombre)}&total=${totalPersonas}&bono=${bono}`;
+
+      window.location.href = url;
+      return false; // evita que el formulario se recargue
+    }
+  </script>
+</body>
+</html>
